@@ -54,11 +54,27 @@ for (const [name, url] of Object.entries(expected)) {
     !('auth' in server) && !JSON.stringify(server).includes('CLIENT_ID')
     && !('command' in server) && !('headers' in server));
 }
-const redirectNotes = read('README.md') + read('SECURITY.md');
-check('Desktop localhost redirect stays documented',
-  redirectNotes.includes('http://localhost:8787/callback'));
+function documentsCallback(text, expected) {
+  const target = new URL(expected);
+  for (const match of text.matchAll(/https?:\/\/[^\s`<>)\]]+/g)) {
+    let found;
+    try {
+      found = new URL(match[0]);
+    } catch {
+      continue;
+    }
+    if (found.protocol === target.protocol && found.host === target.host
+      && found.pathname === target.pathname && found.search === target.search) return true;
+  }
+  return false;
+}
+const redirectNotes = `${read('README.md')}\n${read('SECURITY.md')}`;
+const desktopCallback = 'http://localhost:8787/callback';
+const cloudCallback = 'https://www.cursor.com/agents/mcp/oauth/callback';
+check('Desktop localhost redirect stays documented', documentsCallback(redirectNotes, desktopCallback));
 check('Cloud callback stays documented apart from localhost',
-  redirectNotes.includes('https://www.cursor.com/agents/mcp/oauth/callback')
+  documentsCallback(redirectNotes, cloudCallback)
+  && new URL(desktopCallback).host !== new URL(cloudCallback).host
   && redirectNotes.includes('separate'));
 check('Validators use the schema that knows both clients',
   read('.github/workflows/validate.yml').includes('eb55343ae3a4756eb49fee9367d1e870992414b4'));
