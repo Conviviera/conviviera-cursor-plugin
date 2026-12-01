@@ -30,5 +30,5 @@
   "logo": "assets/icon.svg",
   "rules": "./rules/",
   "skills": "./skills/",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./.mcp.json"
 }

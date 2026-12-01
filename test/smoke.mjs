@@ -24,7 +24,7 @@ check('Cursor and Grok Bot can both install this package',
   && clients.cursor !== 'never' && clients.grokbot !== 'never'
   && clients.sand === clients.grokbot);
 check('Cursor manifest names skills, rules and the MCP file',
-  cursor.skills === './skills/' && cursor.rules === './rules/' && cursor.mcpServers === './mcp.json'
+  cursor.skills === './skills/' && cursor.rules === './rules/'
   && existsSync(join(root, 'skills')) && existsSync(join(root, 'rules')) && existsSync(join(root, 'mcp.json')));
 check('Listing names Cursor and Grok Bot',
   cursor.description.includes('Cursor') && cursor.description.includes('Grok Bot')
@@ -38,22 +38,19 @@ check('Permissive license', cursor.license === 'MIT');
 check('Relative icon path', cursor.logo === 'assets/icon.svg');
 check('Green icon background', /fill="#214E34"/.test(read(cursor.logo)));
 check('Single plugin layout', !existsSync(join(root, '.cursor-plugin/marketplace.json')));
-const servers = json('mcp.json');
-check('MCP configurations agree', JSON.stringify(servers) === JSON.stringify(json('.mcp.json')));
-const expected = {
-  conviviera: 'https://connect.conviviera.com/mcp/core',
-};
-check('Exactly one MCP server, on the core profile', Object.keys(servers.mcpServers).length === 1);
-for (const [name, url] of Object.entries(expected)) {
-  const server = servers.mcpServers[name];
-  check(`${name} uses HTTP`, server?.type === 'http');
-  check(`${name} canonical URL`, server?.url === url);
-  check(`${name} stores no credential or executable`,
-    Object.keys(server).every((key) => ['type', 'url'].includes(key)));
-  check(`${name} keeps desktop and cloud OAuth on dynamic registration`,
-    !('auth' in server) && !JSON.stringify(server).includes('CLIENT_ID')
-    && !('command' in server) && !('headers' in server));
+check('Portable MCP schema declared', json('mcp.json').$schema === 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
+check('Cursor selects the compatibility MCP descriptor', cursor.mcpServers === './.mcp.json');
+for (const [file, type] of [['mcp.json', 'streamable-http'], ['.mcp.json', 'http']]) {
+  const servers = json(file).mcpServers;
+  check(`${file} registers only conviviera`, Object.keys(servers).join(',') === 'conviviera');
+  const core = servers.conviviera;
+  check(`${file} transport`, core?.type === type);
+  check(`${file} canonical URL`, core?.url === 'https://connect.conviviera.com/mcp/core');
+  check(`${file} stores no credential or executable`, Object.keys(core || {}).every(key => ['type', 'url'].includes(key)));
 }
+check('Codex compatibility manifest selects the dotted MCP descriptor',
+  json('.codex-plugin/plugin.json').mcpServers === './.mcp.json');
+check('Rooms can page linked work events', read('skills/rooms/SKILL.md').includes('before_work_event_id'));
 function documentsCallback(text, expected) {
   const target = new URL(expected);
   for (const match of text.matchAll(/https?:\/\/[^\s`<>)\]]+/g)) {

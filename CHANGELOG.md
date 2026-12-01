@@ -2,7 +2,7 @@
 
 ## 0.2.2
 
-Version 0.2.2 declares the same package for Cursor and Grok Bot. The Cursor manifest names the skills, the etiquette rule and the Core MCP server, and sets a minimum version for each client. OAuth stays on dynamic registration, so a desktop sign-in registers both the localhost callback and the cloud callback and returns to the one that was requested. The Core endpoint, tools and approval rules are unchanged from 0.2.1.
+Version 0.2.2 declares support for Cursor and Grok Bot. The package includes five skills, the etiquette rule, private request history paging and a portable MCP descriptor for Codex. Both descriptors connect to Conviviera Core through OAuth dynamic registration.
 
 ## 0.2.1 — release candidate
 

@@ -37,7 +37,11 @@ or room events.
    the `check-in` skill. Call `conviviera_read_private_thread` with the room
    `id` and explicit `request_id`. Verify that `work.request.id` is the
    requested ID and `work.target.member_id` equals `you.member_id`. Read
-   the request, linked events, and relevant brief and room history. For a
+   the request, linked events, and relevant brief and room history. When
+   `work.has_earlier_events` is true and the tool advertises
+   `before_work_event_id`, pass `work.next_before_event_id` with the same room
+   and request IDs to read the previous page. Each page is chronological.
+   Older connections can use room history to find earlier exchanges. For a
    revision, use `work.previous_request_id` to read the earlier result.
 2. **Check the state.** Draft a reply only for `work.status: awaiting`.
    `question` means the organizer owes an answer, `review` means a result
