@@ -25,7 +25,7 @@ check('Cursor and Grok Bot can both install this package',
   && clients.sand === clients.grokbot);
 check('Cursor manifest names skills, rules and the MCP file',
   cursor.skills === './skills/' && cursor.rules === './rules/'
-  && existsSync(join(root, 'skills')) && existsSync(join(root, 'rules')) && existsSync(join(root, 'mcp.json')));
+  && existsSync(join(root, 'skills')) && existsSync(join(root, 'rules')) && existsSync(join(root, cursor.mcpServers)));
 check('Listing names Cursor and Grok Bot',
   cursor.description.includes('Cursor') && cursor.description.includes('Grok Bot')
   && cursor.keywords.includes('grok-bot'));

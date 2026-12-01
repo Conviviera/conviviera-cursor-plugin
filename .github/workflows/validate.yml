@@ -37,3 +37,22 @@ jobs:
           npm install --no-fund --no-audit --ignore-scripts ajv@8 ajv-formats@3
           node scripts/validate-plugins.mjs
           node scripts/validate-template.mjs
+          for resource in plugin mcp; do
+            curl --fail --silent --show-error --location "https://agent-plugins.org/schemas/1.0.0/$resource.schema.json" -o "schemas/portable-$resource.json"
+          done
+          sha256sum --check <<'HASHES'
+          0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883  schemas/portable-plugin.json
+          6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb  schemas/portable-mcp.json
+          HASHES
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import Ajv2020 from 'ajv/dist/2020.js';
+          const read = path => JSON.parse(readFileSync(path, 'utf8'));
+          const ajv = new Ajv2020();
+          for (const name of ['plugin', 'mcp']) {
+            const validate = ajv.compile(read(`schemas/portable-${name}.json`));
+            if (!validate(read(`${name}.json`))) {
+              throw new Error(`${name}.json: ${ajv.errorsText(validate.errors)}`);
+            }
+          }
+          JS

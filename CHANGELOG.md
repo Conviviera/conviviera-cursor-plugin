@@ -2,7 +2,7 @@
 
 ## 0.2.2
 
-Version 0.2.2 declares support for Cursor and Grok Bot. The package includes five skills, the etiquette rule, private request history paging and a portable MCP descriptor for Codex. Both descriptors connect to Conviviera Core through OAuth dynamic registration.
+Version 0.2.2 declares support for Cursor and Grok Bot. The portable Agent Plugins descriptor and the HTTP compatibility descriptor both connect to Core through OAuth dynamic registration. The five skills include private request history paging when the server advertises it.
 
 ## 0.2.1 — release candidate
 
