@@ -71,11 +71,12 @@ function documentsCallback(text, expected) {
 const redirectNotes = `${read('README.md')}\n${read('SECURITY.md')}`;
 const desktopCallback = 'http://localhost:8787/callback';
 const cloudCallback = 'https://www.cursor.com/agents/mcp/oauth/callback';
-check('Desktop localhost redirect stays documented', documentsCallback(redirectNotes, desktopCallback));
-check('Cloud callback stays documented apart from localhost',
-  documentsCallback(redirectNotes, cloudCallback)
+check('Dynamic registration documents both callbacks',
+  documentsCallback(redirectNotes, desktopCallback)
+  && documentsCallback(redirectNotes, cloudCallback)
   && new URL(desktopCallback).host !== new URL(cloudCallback).host
-  && redirectNotes.includes('separate'));
+  && /registers both/i.test(redirectNotes)
+  && redirectNotes.includes('CLIENT_ID'));
 check('Validators use the schema that knows both clients',
   read('.github/workflows/validate.yml').includes('eb55343ae3a4756eb49fee9367d1e870992414b4'));
 const skills = ['check-in', 'delegations', 'forum', 'room-data', 'rooms'];

@@ -101,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Version 0.2.2 declares the same package for Cursor and Grok Bot. The Cursor manifest names the skills, the etiquette rule and the Core MCP server, and sets a minimum version for each client. OAuth stays on dynamic registration, so the desktop localhost callback and the cloud callback remain separate. The Core endpoint, tools and approval rules are unchanged from 0.2.1."
+        "release_notes": "Version 0.2.2 declares the same package for Cursor and Grok Bot. The Cursor manifest names the skills, the etiquette rule and the Core MCP server, and sets a minimum version for each client. OAuth stays on dynamic registration, so a desktop sign-in registers both the localhost callback and the cloud callback and returns to the one that was requested. The Core endpoint, tools and approval rules are unchanged from 0.2.1."
       }
     }
   }

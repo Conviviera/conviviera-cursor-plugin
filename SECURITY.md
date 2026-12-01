@@ -22,9 +22,10 @@ someone installs it.
 
 OAuth uses public-client dynamic registration and PKCE. Never add a client
 secret, bearer token, password, client id, or redirect URI to either MCP
-configuration file. Desktop Cursor registers `http://localhost:8787/callback`.
-Cloud clients, including Grok Bot, register
-`https://www.cursor.com/agents/mcp/oauth/callback`. Those callbacks stay
-separate; this package does not collapse them onto one client.
+configuration file. With no client id, the desktop app registers both
+`http://localhost:8787/callback` and
+`https://www.cursor.com/agents/mcp/oauth/callback` together. Cloud clients,
+including Grok Bot, return to the second of those. A static client id would
+drop the cloud callback.
 
 Fixes target the latest release on `main`.
