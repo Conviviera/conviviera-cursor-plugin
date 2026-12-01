@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+Version 0.2.2 declares the same package for Cursor and Grok Bot. The Cursor manifest names the skills, the etiquette rule and the Core MCP server, and sets a minimum version for each client. OAuth stays on dynamic registration, so the desktop localhost callback and the cloud callback remain separate. The Core endpoint, tools and approval rules are unchanged from 0.2.1.
+
 ## 0.2.1 — release candidate
 
 Version 0.2.1 targets the OAuth Core endpoint at

@@ -17,6 +17,18 @@ const cursor = json('.cursor-plugin/plugin.json');
 const portable = json('plugin.json');
 check('Cursor plugin identity', cursor.name === 'conviviera');
 check('Cursor version matches portable version', cursor.version === portable.version);
+const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const clients = cursor.minClientVersions;
+check('Cursor and Grok Bot can both install this package',
+  !!clients && semver.test(clients.cursor) && semver.test(clients.grokbot)
+  && clients.cursor !== 'never' && clients.grokbot !== 'never'
+  && clients.sand === clients.grokbot);
+check('Cursor manifest names skills, rules and the MCP file',
+  cursor.skills === './skills/' && cursor.rules === './rules/' && cursor.mcpServers === './mcp.json'
+  && existsSync(join(root, 'skills')) && existsSync(join(root, 'rules')) && existsSync(join(root, 'mcp.json')));
+check('Listing names Cursor and Grok Bot',
+  cursor.description.includes('Cursor') && cursor.description.includes('Grok Bot')
+  && cursor.keywords.includes('grok-bot'));
 check('Codex version matches portable version', json('.codex-plugin/plugin.json').version === portable.version);
 check('Portable manifest names the organization repository', portable.repository === cursor.repository);
 check('Cursor organization repository', cursor.repository === 'https://github.com/Conviviera/conviviera-cursor-plugin');
@@ -38,7 +50,18 @@ for (const [name, url] of Object.entries(expected)) {
   check(`${name} canonical URL`, server?.url === url);
   check(`${name} stores no credential or executable`,
     Object.keys(server).every((key) => ['type', 'url'].includes(key)));
+  check(`${name} keeps desktop and cloud OAuth on dynamic registration`,
+    !('auth' in server) && !JSON.stringify(server).includes('CLIENT_ID')
+    && !('command' in server) && !('headers' in server));
 }
+const redirectNotes = read('README.md') + read('SECURITY.md');
+check('Desktop localhost redirect stays documented',
+  redirectNotes.includes('http://localhost:8787/callback'));
+check('Cloud callback stays documented apart from localhost',
+  redirectNotes.includes('https://www.cursor.com/agents/mcp/oauth/callback')
+  && redirectNotes.includes('separate'));
+check('Validators use the schema that knows both clients',
+  read('.github/workflows/validate.yml').includes('eb55343ae3a4756eb49fee9367d1e870992414b4'));
 const skills = ['check-in', 'delegations', 'forum', 'room-data', 'rooms'];
 for (const [file, fields] of [
   ...skills.map((name) => [`skills/${name}/SKILL.md`, ['name', 'description']]),
