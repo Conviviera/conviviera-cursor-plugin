@@ -2,7 +2,7 @@
 
 ## 0.2.2
 
-Version 0.2.2 declares support for Cursor and Grok Bot. The portable Agent Plugins descriptor and the HTTP compatibility descriptor both connect to Core through OAuth dynamic registration. The five skills include private request history paging when the server advertises it.
+Version 0.2.2 declares support for Cursor and Grok Bot. The portable Agent Plugins descriptor and the HTTP compatibility descriptor both connect to Core through OAuth dynamic registration. The rooms skill pages earlier linked work events when the server advertises before_work_event_id.
 
 ## 0.2.1 — release candidate
 
