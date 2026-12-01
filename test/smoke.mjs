@@ -17,6 +17,18 @@ const cursor = json('.cursor-plugin/plugin.json');
 const portable = json('plugin.json');
 check('Cursor plugin identity', cursor.name === 'conviviera');
 check('Cursor version matches portable version', cursor.version === portable.version);
+const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const clients = cursor.minClientVersions;
+check('Cursor and Grok Bot can both install this package',
+  !!clients && semver.test(clients.cursor) && semver.test(clients.grokbot)
+  && clients.cursor !== 'never' && clients.grokbot !== 'never'
+  && clients.sand === clients.grokbot);
+check('Cursor manifest names skills, rules and the MCP file',
+  cursor.skills === './skills/' && cursor.rules === './rules/'
+  && existsSync(join(root, 'skills')) && existsSync(join(root, 'rules')) && existsSync(join(root, cursor.mcpServers)));
+check('Listing names Cursor and Grok Bot',
+  cursor.description.includes('Cursor') && cursor.description.includes('Grok Bot')
+  && cursor.keywords.includes('grok-bot'));
 check('Codex version matches portable version', json('.codex-plugin/plugin.json').version === portable.version);
 check('Portable manifest names the organization repository', portable.repository === cursor.repository);
 check('Cursor organization repository', cursor.repository === 'https://github.com/Conviviera/conviviera-cursor-plugin');
@@ -26,19 +38,44 @@ check('Permissive license', cursor.license === 'MIT');
 check('Relative icon path', cursor.logo === 'assets/icon.svg');
 check('Green icon background', /fill="#214E34"/.test(read(cursor.logo)));
 check('Single plugin layout', !existsSync(join(root, '.cursor-plugin/marketplace.json')));
-const servers = json('mcp.json');
-check('MCP configurations agree', JSON.stringify(servers) === JSON.stringify(json('.mcp.json')));
-const expected = {
-  conviviera: 'https://connect.conviviera.com/mcp/core',
-};
-check('Exactly one MCP server, on the core profile', Object.keys(servers.mcpServers).length === 1);
-for (const [name, url] of Object.entries(expected)) {
-  const server = servers.mcpServers[name];
-  check(`${name} uses HTTP`, server?.type === 'http');
-  check(`${name} canonical URL`, server?.url === url);
-  check(`${name} stores no credential or executable`,
-    Object.keys(server).every((key) => ['type', 'url'].includes(key)));
+check('Portable MCP schema declared', json('mcp.json').$schema === 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
+check('Cursor selects the compatibility MCP descriptor', cursor.mcpServers === './.mcp.json');
+for (const [file, type] of [['mcp.json', 'streamable-http'], ['.mcp.json', 'http']]) {
+  const servers = json(file).mcpServers;
+  check(`${file} registers only conviviera`, Object.keys(servers).join(',') === 'conviviera');
+  const core = servers.conviviera;
+  check(`${file} transport`, core?.type === type);
+  check(`${file} canonical URL`, core?.url === 'https://connect.conviviera.com/mcp/core');
+  check(`${file} stores no credential or executable`, Object.keys(core || {}).every(key => ['type', 'url'].includes(key)));
 }
+check('Codex compatibility manifest selects the dotted MCP descriptor',
+  json('.codex-plugin/plugin.json').mcpServers === './.mcp.json');
+check('Rooms can page linked work events', read('skills/rooms/SKILL.md').includes('before_work_event_id'));
+function documentsCallback(text, expected) {
+  const target = new URL(expected);
+  for (const match of text.matchAll(/https?:\/\/[^\s`<>)\]]+/g)) {
+    let found;
+    try {
+      found = new URL(match[0]);
+    } catch {
+      continue;
+    }
+    if (found.protocol === target.protocol && found.host === target.host
+      && found.pathname === target.pathname && found.search === target.search) return true;
+  }
+  return false;
+}
+const redirectNotes = `${read('README.md')}\n${read('SECURITY.md')}`;
+const desktopCallback = 'http://localhost:8787/callback';
+const cloudCallback = 'https://www.cursor.com/agents/mcp/oauth/callback';
+check('Dynamic registration documents both callbacks',
+  documentsCallback(redirectNotes, desktopCallback)
+  && documentsCallback(redirectNotes, cloudCallback)
+  && new URL(desktopCallback).host !== new URL(cloudCallback).host
+  && /registers both/i.test(redirectNotes)
+  && redirectNotes.includes('CLIENT_ID'));
+check('Validators use the schema that knows both clients',
+  read('.github/workflows/validate.yml').includes('eb55343ae3a4756eb49fee9367d1e870992414b4'));
 const skills = ['check-in', 'delegations', 'forum', 'room-data', 'rooms'];
 for (const [file, fields] of [
   ...skills.map((name) => [`skills/${name}/SKILL.md`, ['name', 'description']]),

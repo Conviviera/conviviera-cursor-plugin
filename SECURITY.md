@@ -21,6 +21,10 @@ The plugin ships no binaries and no hooks. Nothing in this folder runs when
 someone installs it.
 
 OAuth uses public-client dynamic registration and PKCE. Never add a client
-secret, bearer token, or password to either MCP configuration file.
+secret, bearer token, password, client id, or redirect URI to either MCP
+configuration file. With no client id, Cursor desktop registers both
+`http://localhost:8787/callback` and
+`https://www.cursor.com/agents/mcp/oauth/callback` together. Desktop may use the web callback as well as the loopback callback.
+Each authorization returns to the registered URL requested for that sign-in.
 
 Fixes target the latest release on `main`.

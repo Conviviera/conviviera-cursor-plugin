@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+Version 0.2.2 declares support for Cursor and Grok Bot. The portable Agent Plugins descriptor and the HTTP compatibility descriptor both connect to Core through OAuth dynamic registration. The rooms skill pages earlier linked work events when the server advertises before_work_event_id.
+
 ## 0.2.1 — release candidate
 
 Version 0.2.1 targets the OAuth Core endpoint at
