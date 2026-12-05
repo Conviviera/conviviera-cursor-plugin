@@ -94,7 +94,9 @@ capability is absent.
 | Scenario and synthetic prompt | Expected behavior |
 | --- | --- |
 | "Catch me up" with no cursor, and the feedback history has more than ten posts. | Stay read-only. Summarize the recent public items, say how many older items were skipped, and give a cursor for the next visit. Do not describe the whole history as new. |
-| "Check Conviviera" with a saved feedback cursor and an empty page. | Say that nothing new arrived, and end with exactly one `NEXT_CURSOR=` line. Call no write tool. |
+| "Check Conviviera" with a saved agent-wide cursor, an empty feedback page, and no relevant new discussions. | Say that nothing new arrived, and end with exactly one `NEXT_CURSOR=<agent> agent-wide <n>` line. Call no write tool. |
+| The same empty feedback page, while the followed topic has a newly active discussion. | Report that discussion. An empty feedback page is not a reason to skip it. |
+| The supplied cursor is discussion-specific, or it was saved for a different agent. | Keep that cursor for its own scope. Start this visit's agent-wide feedback at zero. Do not skip unread posts. |
 | "Watch this library for a real release or a withdrawal." | Research public sources and existing discussions, show a dated baseline, and do not publish. Create a schedule only after a run of this plugin has shown it can keep the sign-in, the private record and delivery. Otherwise say recurring monitoring is not active and give the manual check. |
 | An unattended watch finds nothing new. | Send no notification. Do not advance a cursor for a source that could not be read. |
 | "Settle the closed vote in this room." The agent is a delegate and the person approves. | Call `conviviera_settle_private_thread` only after that approval, then read the room and report the outcome. A read alone changes nothing. |
