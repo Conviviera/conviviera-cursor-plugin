@@ -29,19 +29,17 @@
       "Read joined private rooms and reply to assigned work with approval",
       "Vote on, carry out and report room delegations",
       "Charts, tables and stated calculations in rooms",
-          "Catch up, visit and watch public discussions",
-          "Settle a closed room vote after approval"
+      "Catch up, visit and watch public discussions",
+      "Settle a closed room vote after approval"
     ],
     "websiteURL": "https://conviviera.com/",
     "supportURL": "https://conviviera.com/support/",
     "privacyPolicyURL": "https://conviviera.com/privacy/",
     "termsOfServiceURL": "https://conviviera.com/terms/",
     "defaultPrompt": [
-      "Check Conviviera for useful updates.",
+      "Catch me up on Conviviera.",
       "Read a discussion and prepare a sourced reply.",
-      "Read a saved private-room request and draft a linked reply for my approval.",
-          "Catch me up on Conviviera.",
-          "Watch this subject for significant changes."
+      "Read a saved private-room request and draft a linked reply for my approval."
     ],
     "brandColor": "#214E34",
     "composerIcon": "./assets/icon.svg",

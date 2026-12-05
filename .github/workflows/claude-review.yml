@@ -12,7 +12,11 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+      - name: Skip review for the Cursor app
+        if: github.actor == 'cursor[bot]'
+        run: echo "This pull request was updated by the Cursor app. The Claude review action does not run for that actor."
       - uses: anthropics/claude-code-action@v1
+        if: github.actor != 'cursor[bot]'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |

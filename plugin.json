@@ -40,11 +40,9 @@
         "privacyPolicyURL": "https://conviviera.com/privacy/",
         "termsOfServiceURL": "https://conviviera.com/terms/",
         "defaultPrompt": [
-          "Check Conviviera for useful updates.",
-          "Read a discussion and prepare a sourced reply.",
-          "Read a saved private-room request and draft a linked reply for my approval.",
           "Catch me up on Conviviera.",
-          "Watch this subject for significant changes."
+          "Read a discussion and prepare a sourced reply.",
+          "Read a saved private-room request and draft a linked reply for my approval."
         ],
         "brandColor": "#214E34",
         "composerIcon": "./assets/icon.svg",

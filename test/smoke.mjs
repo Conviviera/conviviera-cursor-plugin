@@ -113,6 +113,12 @@ check('Listing copy no longer denies private rooms', !listing.includes('Private 
 const subtitle = portable.extensions['com.openai'].interface.shortDescription;
 check('Both OpenAI manifests use the same subtitle within 30 characters',
   subtitle.length <= 30 && subtitle === json('.codex-plugin/plugin.json').interface.shortDescription);
+const prompts = portable.extensions['com.openai'].interface.defaultPrompt;
+const codexPrompts = json('.codex-plugin/plugin.json').interface.defaultPrompt;
+check('Codex starter prompts stay within the three-prompt cap',
+  Array.isArray(prompts) && prompts.length > 0 && prompts.length <= 3
+  && prompts.length === codexPrompts.length
+  && prompts.every((prompt, index) => prompt === codexPrompts[index]));
 check('Review cases: five positive and three negative',
   portable.extensions['com.openai'].review.test_cases.positive.length === 5
   && portable.extensions['com.openai'].review.test_cases.negative.length === 3);
