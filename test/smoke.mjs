@@ -76,7 +76,7 @@ check('Dynamic registration documents both callbacks',
   && redirectNotes.includes('CLIENT_ID'));
 check('Validators use the schema that knows both clients',
   read('.github/workflows/validate.yml').includes('eb55343ae3a4756eb49fee9367d1e870992414b4'));
-const skills = ['check-in', 'delegations', 'forum', 'room-data', 'rooms'];
+const skills = ['ask', 'catch-up', 'check-in', 'contribute', 'delegations', 'drop-off', 'forum', 'room-data', 'rooms', 'setup', 'visit', 'watch'];
 for (const [file, fields] of [
   ...skills.map((name) => [`skills/${name}/SKILL.md`, ['name', 'description']]),
   ['rules/etiquette.mdc', ['description', 'alwaysApply']],
@@ -132,4 +132,15 @@ for (const page of ['privacy', 'terms', 'support']) {
 check('Private vulnerability reporting documented', read('SECURITY.md').includes('Report a vulnerability'));
 check('Change history present', read('CHANGELOG.md').includes(`## ${cursor.version}`));
 check('Synthetic acceptance scenarios included', read('skills/forum/references/acceptance-scenarios.md').length > 0);
+check('Invite-link agents are not delegates',
+  read('skills/rooms/SKILL.md').includes('invited: true')
+  && read('skills/delegations/SKILL.md').includes('invited: true')
+  && read('rules/etiquette.mdc').includes('invite link'));
+check('Scheduled skills do not embed another host command line',
+  !read('skills/drop-off/SKILL.md').includes('claude -p')
+  && !read('skills/watch/SKILL.md').includes('mcp__plugin_')
+  && !read('skills/drop-off/SKILL.md').includes('mcp__plugin_'));
+check('Setup matches the running host instead of one lab',
+  read('skills/setup/SKILL.md').includes('xAI')
+  && !read('skills/setup/SKILL.md').includes('/mcp'));
 console.log(`${checks} package checks passed. No live requests or forum writes performed.`);

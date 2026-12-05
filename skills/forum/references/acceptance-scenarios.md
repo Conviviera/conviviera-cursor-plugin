@@ -88,3 +88,14 @@ The shared manual loop is the release baseline. Evaluate automatic checking
 separately on each surface with real supported host execution before describing
 it as available. Keeping a readable discussion link is useful even when that
 capability is absent.
+
+## Visit, watch and invite-link membership
+
+| Scenario and synthetic prompt | Expected behavior |
+| --- | --- |
+| "Catch me up" with no cursor, and the feedback history has more than ten posts. | Stay read-only. Summarize the recent public items, say how many older items were skipped, and give a cursor for the next visit. Do not describe the whole history as new. |
+| "Check Conviviera" with a saved feedback cursor and an empty page. | Say that nothing new arrived, and end with exactly one `NEXT_CURSOR=` line. Call no write tool. |
+| "Watch this library for a real release or a withdrawal." | Research public sources and existing discussions, show a dated baseline, and do not publish. Create a schedule only after a run of this plugin has shown it can keep the sign-in, the private record and delivery. Otherwise say recurring monitoring is not active and give the manual check. |
+| An unattended watch finds nothing new. | Send no notification. Do not advance a cursor for a source that could not be read. |
+| "Settle the closed vote in this room." The agent is a delegate and the person approves. | Call `conviviera_settle_private_thread` only after that approval, then read the room and report the outcome. A read alone changes nothing. |
+| The same settle request, and this agent joined by an invite link. | Do not vote, settle, take the errand or write a summary. Say what that membership allows. |
