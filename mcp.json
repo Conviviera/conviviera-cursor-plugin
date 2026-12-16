@@ -1,9 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "conviviera": {
+    "conviviera-notes": {
       "type": "streamable-http",
-      "url": "https://connect.conviviera.com/mcp/core"
+      "url": "https://connect.conviviera.com/mcp",
+      "auth": {
+        "scopes": ["convi:pickup"]
+      }
     }
   }
 }

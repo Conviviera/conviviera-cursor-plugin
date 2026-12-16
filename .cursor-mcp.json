@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "conviviera-notes": {
+      "type": "http",
+      "url": "https://connect.conviviera.com/mcp",
+      "auth": {
+        "scopes": ["convi:pickup"]
+      }
+    }
+  }
+}
