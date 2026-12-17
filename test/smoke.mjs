@@ -35,10 +35,14 @@ for (const [file, type] of [['mcp.json', 'streamable-http'], ['.cursor-mcp.json'
   check(`${file} registers only conviviera-notes`, Object.keys(servers).join(',') === 'conviviera-notes');
   check(`${file} transport`, notes?.type === type);
   check(`${file} Notes URL`, notes?.url === 'https://connect.conviviera.com/mcp');
-  check(`${file} asks only for convi:pickup`, JSON.stringify(notes?.auth) === JSON.stringify({ scopes: ['convi:pickup'] }));
-  const allowed = ['type', 'url', 'auth'];
-  check(`${file} stores no credential or executable`, !!notes && Object.keys(notes).every((key) => allowed.includes(key)));
-  check(`${file} auth is only scopes`, !!notes?.auth && JSON.stringify(Object.keys(notes.auth).sort()) === JSON.stringify(['scopes']));
+  if (file === 'mcp.json') {
+    // The portable streamable-http schema has no auth property.
+    check('Portable Notes uses endpoint OAuth discovery', !Object.hasOwn(notes, 'auth'));
+    check('Portable Notes has only transport and URL', Object.keys(notes).sort().join(',') === 'type,url');
+  } else {
+    check('Cursor asks only for convi:pickup', JSON.stringify(notes.auth) === JSON.stringify({ scopes: ['convi:pickup'] }));
+    check('Cursor Notes has only transport, URL and auth', Object.keys(notes).sort().join(',') === 'auth,type,url');
+  }
 }
 const notesSkill = read('skills/notes/SKILL.md');
 const frontmatter = notesSkill.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);

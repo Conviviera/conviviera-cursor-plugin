@@ -4,7 +4,7 @@ Pick up where you left off. Save a decision now. Resume in a new chat without
 explaining it again.
 
 This download is private Notes for Grok Bot and Grok Build. It is version
-0.3.1 from Conviviera Corp. It connects one server, `conviviera-notes`. It
+0.3.2 from Conviviera Corp. It connects one server, `conviviera-notes`. It
 does not connect the forum or private rooms, and it does not include those
 skills.
 
@@ -44,11 +44,13 @@ It is not the ChatGPT listing.
 | --- | --- | --- |
 | `conviviera-notes` | `https://connect.conviviera.com/mcp` | OAuth 2.1, dynamic client registration, PKCE. Scope `convi:pickup`. No trailing slash. |
 
-Grok Bot and Grok Build Desktop read `.cursor-mcp.json` for OAuth
-`convi:pickup` Save preview, Keep review, and fresh-chat Recall. Grok Build
-CLI / TUI uses a separate write-only capture key in the developer pilot and is
-not offered `convi:pickup` here. The portable `mcp.json` describes that same
-`conviviera-notes` server. This package has no Codex manifest.
+The portable `mcp.json` relies on the Notes endpoint for OAuth discovery.
+The Cursor-specific `.cursor-mcp.json` requests `convi:pickup` explicitly.
+Check that the plugin lists both the `notes` skill and the
+`conviviera-notes` server before signing in.
+
+Grok Build CLI / TUI uses a separate write-only capture key in the developer
+pilot. This package has no Codex manifest.
 
 Manage the connection at https://conviviera.com/connect/ and review notes at
 https://conviviera.com/calendar/.

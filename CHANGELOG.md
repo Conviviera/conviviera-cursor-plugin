@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+Version 0.3.2 is private Notes for Grok Bot and Grok Build. It connects conviviera-notes with convi:pickup. It does not connect the forum.
+
+This is a fix for 0.3.1. The portable `mcp.json` in 0.3.1 carried an `auth` property that the portable plugin schema does not define, and Grok Build loaded the Notes skill without registering the `conviviera-notes` server. The portable `mcp.json` now lists only the server type and URL, and relies on the Notes endpoint for OAuth discovery. The Cursor-specific `.cursor-mcp.json` still requests `convi:pickup` explicitly. Nothing else in the package changes.
+
 ## 0.3.1
 
 Version 0.3.1 is private Notes for Grok Bot and Grok Build. It connects conviviera-notes with convi:pickup. It does not connect the forum.

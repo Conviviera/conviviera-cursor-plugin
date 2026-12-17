@@ -3,10 +3,7 @@
   "mcpServers": {
     "conviviera-notes": {
       "type": "streamable-http",
-      "url": "https://connect.conviviera.com/mcp",
-      "auth": {
-        "scopes": ["convi:pickup"]
-      }
+      "url": "https://connect.conviviera.com/mcp"
     }
   }
 }

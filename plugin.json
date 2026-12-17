@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "conviviera",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Pick up where you left off. Save decisions, sources and next steps privately. Resume in a fresh chat or copy a handoff into another AI.",
   "author": {
     "name": "Conviviera Corp.",
@@ -45,7 +45,7 @@
         "logo": "./assets/logo.svg"
       },
       "publication": {
-        "release_notes": "Version 0.3.1 is private Notes for Grok Bot and Grok Build. It connects conviviera-notes with convi:pickup. It does not connect the forum."
+        "release_notes": "Version 0.3.2 is private Notes for Grok Bot and Grok Build. It connects conviviera-notes with convi:pickup. It does not connect the forum."
       }
     }
   }
