@@ -34,9 +34,10 @@ copy it into another AI. Nothing is posted publicly.
 Conviviera does not monitor your chats. The package contains no credentials.
 There is no client secret to paste.
 
-This download is for Grok Bot and Grok Build. Do not install it in Codex.
-That sign-in is refused, so the Notes skill would have no way to save.
-It is not the ChatGPT listing.
+This download is for Grok Bot and Grok Build. Codex can also read the
+portable `mcp.json` and discover the `conviviera-notes` server, but Codex
+is not a supported host for this download and its sign-in has not been
+tested. It is not the ChatGPT listing.
 
 ## Server
 
