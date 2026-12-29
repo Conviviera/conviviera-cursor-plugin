@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +24,17 @@ check('Company publisher', cursor.publisher === 'Conviviera Corp.');
 check('Company author', [cursor, portable].every((manifest) => manifest.author.name === 'Conviviera Corp.' && !manifest.author.email));
 check('Permissive license', cursor.license === 'MIT');
 check('Relative icon path', cursor.logo === 'assets/icon.svg');
-check('Green icon background', /fill="#214E34"/.test(read(cursor.logo)));
+const ui = portable.extensions['com.openai'].interface;
+check('Evergreen brand color', ui.brandColor === '#013928');
+check('Composer and listing point to the square artwork', ui.composerIcon === './assets/icon.svg' && ui.logo === './assets/logo.svg');
+const approved = {
+  'assets/icon.svg': '2056f3dbfc6b9c47fd690856ca16268ad9c04fc5ef9499ad5f4f3e882ab04f09',
+  'assets/logo.svg': '0ffd8babe62ee1a6127bd454f4497b5cfd5f6c543eb5d5af922e82d3b0afa3e0',
+};
+for (const [file, expected] of Object.entries(approved)) {
+  const svg = read(file).replaceAll('\r\n', '\n');
+  check(`${file} matches the approved evergreen artwork`, createHash('sha256').update(svg).digest('hex') === expected);
+}
 check('Single plugin layout', !existsSync(join(root, '.cursor-plugin/marketplace.json')));
 check('No Codex manifest', !existsSync(join(root, '.codex-plugin')) && !existsSync(join(root, '.mcp.json')));
 check('No forum rule or retired skill', !existsSync(join(root, 'rules')) && !existsSync(join(root, 'skills', 'forum')));

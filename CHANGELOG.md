@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.6
+
+Version 0.3.6 updates the Conviviera icon and logo. The Notes skill, server and permissions are unchanged from 0.3.2.
+
 ## 0.3.2
 
 Version 0.3.2 is private Notes for Grok Bot and Grok Build. It connects conviviera-notes with convi:pickup. It does not connect the forum.
