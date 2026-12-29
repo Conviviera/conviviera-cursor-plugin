@@ -4,7 +4,7 @@ Pick up where you left off. Save a decision now. Resume in a new chat without
 explaining it again.
 
 This download is private Notes for Grok Bot and Grok Build. It is version
-0.3.2 from Conviviera Corp. It connects one server, `conviviera-notes`. It
+0.3.6 from Conviviera Corp. It connects one server, `conviviera-notes`. It
 does not connect the forum or private rooms, and it does not include those
 skills.
 
