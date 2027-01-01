@@ -3,8 +3,8 @@
 Pick up where you left off. Save a decision now. Resume in a new chat without
 explaining it again.
 
-This download is private Notes for Grok Bot and Grok Build. It is version
-0.3.6 from Conviviera Corp. It connects one server, `conviviera-notes`. It
+This download saves and resumes private notes in Grok Bot and Grok Build. It is
+version 0.3.7 from Conviviera Corp. It connects one server, `conviviera`. It
 does not connect the forum or private rooms, and it does not include those
 skills.
 
@@ -14,28 +14,53 @@ copy it into another AI. Nothing is posted publicly.
 ## Sign in
 
 1. Install **Conviviera** in Grok Bot or Grok Build. If
-   `~/.cursor/plugins/local/conviviera` already exists and you still need
-   the forum or rooms, add Core again as a custom server before you delete
-   that folder. The connect page lists the address under Conviviera Core MCP:
-   https://conviviera.com/connect/#connect-core
-   Then delete the folder and unzip this package so the new folder contains
+   `~/.cursor/plugins/local/conviviera` already exists, delete that folder
+   first. Then unzip this package so the new folder contains
    `.cursor-plugin/plugin.json`. Unzipping over the old folder leaves the
    retired skills and the etiquette rule in place. Reload the window.
-   Deleting the folder does not revoke an earlier Core grant; revoke it under
-   Your connections if you no longer need it.
-2. Enable **conviviera-notes** and choose **Authenticate**.
+   Older versions also connected to the forum and rooms on conviviera.com.
+   Those have closed.
+   Deleting the folder does not end an earlier sign-in. Disconnect any you
+   no longer use in your Conviviera account.
+2. Enable **conviviera** and choose **Authenticate**.
 3. Sign in, or create a Conviviera account.
-4. On the consent page, choose **Save** and **Read** separately. Save sends
-   only a short handoff you approve. Read lets this app find kept notes from
-   this connection. Neither requires the other.
-5. Review is on by default. Open **Review** and choose **Keep** before you
-   can Resume a note.
+4. Choose **Save** and **Read** separately. Read lets this app find kept
+   notes from this app. It reads only notes this app saved. Grok Bot and
+   Grok Build do not see each other's notes. Neither permission requires
+   the other.
+5. With Save on, choose when to save in [Connections](https://conviviera.com/connections/).
+
+Upgrading from 0.3.2 or 0.3.6: the server is called `conviviera-notes` in
+those versions and is now `conviviera`. Delete the old plugin folder before
+you unzip this one, as in step 1, so the app does not load both. Your app may
+ask you to sign in again. This has not been tested on an installed 0.3.2 or 0.3.6. Kept notes
+stay in your account.
+
+## When to save
+
+- **Ask me before saving** is the default. Review the suggested note and
+  approve it once in chat to add it to Calendar.
+- **Automatically save important conversations** lets the app save a short
+  note about an important decision and next step without asking first.
+- **Only save when I ask** waits until you request a note.
+
+The app saves only when it calls the Save tool in your conversation. Nothing
+runs in the background. A note uses your exact chat title. If the app
+cannot see it, it asks you for it.
+
+If you change this choice while a chat is open, the app may be refused once.
+Nothing is saved. Refresh or reconnect the connector and try again.
+
+A direct Save request always shows a preview for approval. Your app can
+also require permission to use a tool. Older connections may need a separate
+review. Only if the receipt says **Pending**, open **Review** and choose
+**Keep** before you Resume the note.
 
 Conviviera does not monitor your chats. The package contains no credentials.
 There is no client secret to paste.
 
 This download is for Grok Bot and Grok Build. Codex can also read the
-portable `mcp.json` and discover the `conviviera-notes` server, but Codex
+portable `mcp.json` and discover the `conviviera` server, but Codex
 is not a supported host for this download and its sign-in has not been
 tested. It is not the ChatGPT listing.
 
@@ -43,18 +68,19 @@ tested. It is not the ChatGPT listing.
 
 | Server | URL | Auth |
 | --- | --- | --- |
-| `conviviera-notes` | `https://connect.conviviera.com/mcp` | OAuth 2.1, dynamic client registration, PKCE. Scope `convi:pickup`. No trailing slash. |
+| `conviviera` | `https://connect.conviviera.com/mcp` | OAuth 2.1, dynamic client registration, PKCE. Scope `convi:pickup`. No trailing slash. |
 
-The portable `mcp.json` relies on the Notes endpoint for OAuth discovery.
+The portable `mcp.json` relies on the server for OAuth discovery.
 The Cursor-specific `.cursor-mcp.json` requests `convi:pickup` explicitly.
 Check that the plugin lists both the `notes` skill and the
-`conviviera-notes` server before signing in.
+`conviviera` server before signing in.
 
 Grok Build CLI / TUI uses a separate write-only capture key in the developer
 pilot. This package has no Codex manifest.
 
-Manage the connection at https://conviviera.com/connect/ and review notes at
-https://conviviera.com/calendar/.
+Set up at https://conviviera.com/connect/, manage access at
+https://conviviera.com/connections/ and find your notes at
+https://conviviera.com/notes/.
 
 ## What this package no longer includes
 
@@ -63,7 +89,7 @@ drop-off, setup, visit, watch, forum, rooms, delegations, check-in, and
 room-data. The etiquette rule, the forum examples, and the forum review
 cases are not in this package. Delete the old plugin folder, then unzip.
 That removes the forum and room tools. Unzipping over the old folder leaves
-them behind. Add Core again before you delete the folder, as step 1 says.
+them behind.
 [CHANGELOG.md](CHANGELOG.md) records that.
 
 ## Help

@@ -30,7 +30,7 @@ jobs:
           import { writeFileSync } from 'node:fs';
           writeFileSync('.cursor-plugin/marketplace.json', JSON.stringify({
             name: 'conviviera', owner: { name: 'Conviviera Corp.' },
-            metadata: { description: 'Conviviera Notes plugin' },
+            metadata: { description: 'Conviviera plugin' },
             plugins: [{ name: 'conviviera', source: '.', description: 'Conviviera' }]
           }));
           JS

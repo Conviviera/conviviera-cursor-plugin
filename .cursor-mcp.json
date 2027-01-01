@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "conviviera-notes": {
+    "conviviera": {
       "type": "http",
       "url": "https://connect.conviviera.com/mcp",
       "auth": {

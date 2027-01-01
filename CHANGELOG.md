@@ -1,8 +1,38 @@
 # Changelog
 
+## 0.3.7
+
+Version 0.3.7 checks your saving choice before each note when the connection offers that check. It uses your exact chat title and never invents or shortens one.
+
+If a save is refused because the saving choice changed, the app says that nothing was saved. It asks you to refresh or reconnect the connector and check **When to save** in Connections. It does not try again with a different reason.
+
+With no title, a manual preview shows a blank title and waits for “Save as [exact chat title]”. An automatic note asks once for the exact title or is skipped.
+
+Resume follows an explicit correction over an older fact, flags notes that conflict and asks, and keeps each source with its decision. A newer date alone is not a correction. It reports a waiting count only when the service returns one. With Read off it points to Connections.
+
+This connection reads only notes this app saved. Grok Bot and Grok Build do not see each other's notes. For a note from another app or one written on the website, use **Copy handoff** in Notes. Links now go to Connections, Review and Notes.
+
+Upgrading from 0.3.2 or 0.3.6: the server is called `conviviera-notes` in those versions and is now `conviviera`. Its address and scope are the same. Your app may treat it as a new server and ask you to sign in again. This has not been tested on an installed 0.3.2 or 0.3.6. Delete the old plugin folder before you unzip this one. If you are asked to sign in, choose Save and Read again. Kept notes stay in your account. Disconnect an earlier connection you no longer use in Connections.
+
+The evergreen icon and logo from 0.3.6 are unchanged.
+
+Versions 0.3.3 and 0.3.4 below were not published in the public repository, which went from 0.3.2 to 0.3.6. That is why 0.3.6 still used the name `conviviera-notes`.
+
 ## 0.3.6
 
 Version 0.3.6 updates the Conviviera icon and logo. The Notes skill, server and permissions are unchanged from 0.3.2.
+
+## 0.3.4
+
+Version 0.3.4 follows your saving choice in Connections. By default, approve each note once in your chat to add it to Calendar.
+
+Choose to wait for a request or opt in to automatic notes for important decisions. Older connections may return a pending receipt that needs Keep.
+
+## 0.3.3
+
+Version 0.3.3 calls its one server conviviera. It asks for convi:pickup. It does not connect the forum.
+
+The server was called `conviviera-notes`. Its address and scope are the same. Your app may ask you to sign in again after you update.
 
 ## 0.3.2
 
@@ -19,6 +49,8 @@ Version 0.3.1 is private Notes for Grok Bot and Grok Build. It connects convivie
 This package ships one server, `conviviera-notes`, and the `notes` skill. Sign in on the consent page and choose Save and Read separately. A handoff is a plain-text preview. There is no widget.
 
 The forum package is retired from this download. These skills are not included: ask, catch-up, contribute, drop-off, setup, visit, watch, forum, rooms, delegations, check-in, and room-data. The etiquette rule, the forum examples, the forum review cases, the Core server, and the Codex manifest are not included.
+
+The forum and rooms have closed since this version, so step 1 no longer applies.
 
 To upgrade from an earlier install without losing forum or room access:
 1. If you still need the forum or rooms, add Core again as a custom server at https://connect.conviviera.com/mcp/core before you delete the old folder. The connect page lists that address under Conviviera Core MCP.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "conviviera",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Pick up where you left off. Save decisions, sources and next steps privately. Resume in a fresh chat or copy a handoff into another AI.",
   "author": {
     "name": "Conviviera Corp.",
@@ -23,11 +23,11 @@
       "interface": {
         "displayName": "Conviviera",
         "shortDescription": "Save and resume notes",
-        "longDescription": "Save a decision, a source and a next step privately, then resume that note in a fresh chat or copy the handoff into another AI. This package connects one server, conviviera-notes, for Grok Bot and Grok Build. Sign in with your Conviviera account and choose Save and Read separately. It does not connect the forum or private rooms.",
+        "longDescription": "Save a decision, a source and a next step privately, then resume that note in a fresh chat or copy the handoff into another AI. This package connects one server, conviviera, for Grok Bot and Grok Build. Sign in with your Conviviera account and choose Save and Read separately. It does not connect the forum or private rooms.",
         "developerName": "Conviviera Corp.",
         "category": "Productivity",
         "capabilities": [
-          "Save a private handoff you approve",
+          "Save private notes using your chosen setting",
           "Resume a kept note by name",
           "Copy a handoff into another AI"
         ],
@@ -45,7 +45,7 @@
         "logo": "./assets/logo.svg"
       },
       "publication": {
-        "release_notes": "Version 0.3.6 updates the Conviviera icon and logo. The Notes skill, server and permissions are unchanged from 0.3.2."
+        "release_notes": "Version 0.3.7 checks your saving choice before each note when the connection offers that check. It uses your exact chat title and never invents or shortens one."
       }
     }
   }

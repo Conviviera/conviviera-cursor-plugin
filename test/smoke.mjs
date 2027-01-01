@@ -42,8 +42,8 @@ check('Portable MCP schema declared', json('mcp.json').$schema === 'https://agen
 check('Cursor selects its own MCP descriptor', cursor.mcpServers === './.cursor-mcp.json');
 for (const [file, type] of [['mcp.json', 'streamable-http'], ['.cursor-mcp.json', 'http']]) {
   const servers = json(file).mcpServers;
-  const notes = servers['conviviera-notes'];
-  check(`${file} registers only conviviera-notes`, Object.keys(servers).join(',') === 'conviviera-notes');
+  const notes = servers.conviviera;
+  check(`${file} registers only conviviera`, Object.keys(servers).join(',') === 'conviviera');
   check(`${file} transport`, notes?.type === type);
   check(`${file} Notes URL`, notes?.url === 'https://connect.conviviera.com/mcp');
   if (file === 'mcp.json') {
@@ -61,6 +61,17 @@ check('Notes skill has frontmatter', !!frontmatter);
 check('Notes skill is named notes', /^name: notes$/m.test(frontmatter[1]));
 check('Notes skill has a description', /^description:\s*\S/m.test(frontmatter[1]));
 check('Notes skill shows the four-line handoff', notesSkill.includes('Decision — Venue B chosen. $500 budget approved.'));
+const flat = notesSkill.replace(/\s+/g, ' ');
+check('Notes skill checks the saving choice when the lookup is offered', flat.includes('If a tool named `get_saving_preference` is offered on this connection, call it with no arguments'));
+check('Notes skill saves nothing when the listed choices lack the reason it needs', flat.includes('If the reason you need from `allowed_reasons` for this save is not among the `save_reason` choices the `save_note` tool lists, save nothing and ask the person to refresh or reconnect the connector.'));
+check('Notes skill falls back to the choices the Save tool lists', flat.includes('Otherwise read the `save_reason` choices the selected `save_note` tool lists.'));
+check('Notes skill never invents a title', flat.includes('Never invent, guess or shorten a title. If a tool description suggests a short title, follow this stricter rule instead.') && !/short (factual|safe) title/.test(flat));
+check('Notes skill asks for the exact title', flat.includes('“Save as [exact chat title]”') && flat.includes('“What is the exact title of this chat?”'));
+check('Notes skill does not retry a refused save', flat.includes('Never retry with another reason or without one.'));
+check('Notes skill keeps each app to its own notes', flat.includes('This connection reads only notes this app saved.') && flat.includes("Grok Bot and Grok Build do not see each other's notes."));
+check('Notes skill links to current pages', !flat.includes('/calendar/settings/') && flat.includes('https://conviviera.com/connections/'));
+check('Notes skill is plain text', flat.includes('There is no widget.'));
+check('Changelog tells 0.3.2 installs that sign-in may be asked again', /Upgrading from 0\.3\.2[^\n]*ask you to sign in again/.test(read('CHANGELOG.md')));
 const notes = portable.extensions['com.openai'].publication.release_notes;
 check('The changelog carries that release note', read('CHANGELOG.md').replace(/\s+/g, ' ').includes(notes));
 check('The release note names its version', notes.startsWith(`Version ${portable.version} `));
