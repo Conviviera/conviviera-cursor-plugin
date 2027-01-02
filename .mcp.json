@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "conviviera": {
+      "type": "http",
+      "url": "https://connect.conviviera.com/mcp"
+    }
+  }
+}

@@ -4,7 +4,7 @@ Pick up where you left off. Save a decision now. Resume in a new chat without
 explaining it again.
 
 This download saves and resumes private notes in Grok Bot and Grok Build. It is
-version 0.3.7 from Conviviera Corp. It connects one server, `conviviera`. It
+version 0.3.8 from Conviviera Corp. It connects one server, `conviviera`. It
 does not connect the forum or private rooms, and it does not include those
 skills.
 
@@ -35,6 +35,15 @@ those versions and is now `conviviera`. Delete the old plugin folder before
 you unzip this one, as in step 1, so the app does not load both. Your app may
 ask you to sign in again. This has not been tested on an installed 0.3.2 or 0.3.6. Kept notes
 stay in your account.
+
+### Grok Build in the terminal
+
+1. Run `grok plugin install Conviviera/conviviera-cursor-plugin --trust`.
+2. Start `grok` and open `/mcps`. Select **conviviera** and press `i` to sign in.
+   Some versions also let you run `grok mcp login conviviera`.
+3. Choose **Save** and **Read** in the browser, then return to the terminal.
+
+The terminal app and Grok Build Desktop share the notes saved from Grok Build.
 
 ## When to save
 
@@ -72,11 +81,11 @@ tested. It is not the ChatGPT listing.
 
 The portable `mcp.json` relies on the server for OAuth discovery.
 The Cursor-specific `.cursor-mcp.json` requests `convi:pickup` explicitly.
+The Grok Build terminal app reads `.mcp.json`, which lists the same server.
 Check that the plugin lists both the `notes` skill and the
 `conviviera` server before signing in.
 
-Grok Build CLI / TUI uses a separate write-only capture key in the developer
-pilot. This package has no Codex manifest.
+This package has no Codex manifest.
 
 Set up at https://conviviera.com/connect/, manage access at
 https://conviviera.com/connections/ and find your notes at

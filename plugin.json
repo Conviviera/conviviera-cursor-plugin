@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "conviviera",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Pick up where you left off. Save decisions, sources and next steps privately. Resume in a fresh chat or copy a handoff into another AI.",
   "author": {
     "name": "Conviviera Corp.",
@@ -45,7 +45,7 @@
         "logo": "./assets/logo.svg"
       },
       "publication": {
-        "release_notes": "Version 0.3.7 checks your saving choice before each note when the connection offers that check. It uses your exact chat title and never invents or shortens one."
+        "release_notes": "Version 0.3.8 also works in the Grok Build terminal app. The Notes skill, server and permissions are unchanged from 0.3.7."
       }
     }
   }

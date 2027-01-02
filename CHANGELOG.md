@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.8
+
+Version 0.3.8 also works in the Grok Build terminal app. The Notes skill, server and permissions are unchanged from 0.3.7.
+
+The terminal app reads a plugin's server from `.mcp.json`, which 0.3.7 did not have, so it loaded the skill without the server. This version adds that file. It lists the same server at the same address. Grok Bot and Grok Build Desktop keep using `.cursor-mcp.json`.
+
+The terminal app and the desktop app are both Grok Build, so they share the notes saved from Grok Build. Grok Bot still has its own.
+
 ## 0.3.7
 
 Version 0.3.7 checks your saving choice before each note when the connection offers that check. It uses your exact chat title and never invents or shortens one.

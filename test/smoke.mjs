@@ -36,20 +36,20 @@ for (const [file, expected] of Object.entries(approved)) {
   check(`${file} matches the approved evergreen artwork`, createHash('sha256').update(svg).digest('hex') === expected);
 }
 check('Single plugin layout', !existsSync(join(root, '.cursor-plugin/marketplace.json')));
-check('No Codex manifest', !existsSync(join(root, '.codex-plugin')) && !existsSync(join(root, '.mcp.json')));
+check('No Codex manifest', !existsSync(join(root, '.codex-plugin')));
 check('No forum rule or retired skill', !existsSync(join(root, 'rules')) && !existsSync(join(root, 'skills', 'forum')));
 check('Portable MCP schema declared', json('mcp.json').$schema === 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
 check('Cursor selects its own MCP descriptor', cursor.mcpServers === './.cursor-mcp.json');
-for (const [file, type] of [['mcp.json', 'streamable-http'], ['.cursor-mcp.json', 'http']]) {
+for (const [file, type] of [['mcp.json', 'streamable-http'], ['.cursor-mcp.json', 'http'], ['.mcp.json', 'http']]) {
   const servers = json(file).mcpServers;
   const notes = servers.conviviera;
   check(`${file} registers only conviviera`, Object.keys(servers).join(',') === 'conviviera');
   check(`${file} transport`, notes?.type === type);
   check(`${file} Notes URL`, notes?.url === 'https://connect.conviviera.com/mcp');
-  if (file === 'mcp.json') {
-    // The portable streamable-http schema has no auth property.
-    check('Portable Notes uses endpoint OAuth discovery', !Object.hasOwn(notes, 'auth'));
-    check('Portable Notes has only transport and URL', Object.keys(notes).sort().join(',') === 'type,url');
+  if (file !== '.cursor-mcp.json') {
+    // The portable streamable-http schema has no auth property. Grok Build's terminal app reads .mcp.json.
+    check(`${file} uses endpoint OAuth discovery`, !Object.hasOwn(notes, 'auth'));
+    check(`${file} has only transport and URL`, Object.keys(notes).sort().join(',') === 'type,url');
   } else {
     check('Cursor asks only for convi:pickup', JSON.stringify(notes.auth) === JSON.stringify({ scopes: ['convi:pickup'] }));
     check('Cursor Notes has only transport, URL and auth', Object.keys(notes).sort().join(',') === 'auth,type,url');
